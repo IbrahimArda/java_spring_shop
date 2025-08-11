@@ -1,0 +1,72 @@
+
+----!!!! Optional.of ile Optional.nullable arasındaki fark?
+
+Optional.of(value) --> Null olmayan bir değer için Optional oluşturur. Eğer null değer verilirse NullPointerException fırlatır.
+Optional.ofNullable(value) --> Hem null hem de null olmayan değerleri destekler. Eğer null gelirse Optional.empty döner.
+
+----!!!! MultiPartFile nedir?
+
+MultiPartFile, Spring Framework içerisinde dosya yükleme (file upload) işlemleri için
+kullanılan bir arayüzdür. Kullanıcıların istemciden (client) görüntü, PDF, metin dosyası vb.
+dosyaları sunucuya yüklemesini sağlar. Spring MVC, dosya yükleme işlemini multipart request olarak işler.
+HTTP istekleri içinde dosya verilerini taşımak için multipart/form-data formatı kullanılır.
+
+
+----!!!! orElseThrow() ve orElseGet(Supplier<T>) arasındaki fark?
+
+Eğer optional içinde bir değer varsa, onu döndürür. Yoksa hata fırlatır.
+Eğer optional içinde bir değer varsa, onu döndürür. Yoksa Supplier' dan gelen değeri döndürür.
+
+
+----!!!! ifPresentOrElse(), Java 9 ile gelen bir Optional metodudur.
+ Optional içinde bir değer varsa bir işlem yapar, değer yoksa başka bir işlem yapar.
+
+
+----!!!!     ::(method reference), java 8 ile gelen ve lambda ifadelerini daha kısa ve okunabilir hale getiren bir sözdizimidir.
+Bir metodun ismini doğrudan referans olarak kullammamıza olanak tanır.
+
+examples/  Static Method Reference -->  Math::abs     Lambda ile --> x->Math.abs(x)
+examples/ Instance Method Reference (Belirtilmiş nesne) --> text::toUpperCase    Lambda ile -->  () -> text.toUpperCase()
+examples/ Instance Method Reference(Parametre Gelen Nesne) --> System.out::println   Lambda ile -->  name -> System.out.println(name)
+examples/ Constructor Reference --> ArrayList::new    Lambda ile --> () -> new ArrayList<>()
+
+
+----!!!! map() fonsiyonu, Optional nesnesindeki değeri manipüle etmek ve dönüşüm yapmak için
+oldukça faydalıdır. Eğer değer yoksa işlem yapılmaz, ama varsa o değere uygulanacak işlemi
+belirtmek için kullanılır.
+
+
+----!!!! @Lob (Large Object) anotasyonu, Java Persistance API (JPA) ile veri modelinde büyük boyutlu
+verileri(örneğin metin, resimler, dosyalar) saklamak için kullanılır. Bu anotasyon, genellikle bir veritabanı
+kolonunun büyük veri türlerini (örneğin BLOB veya CLOB) temsil etmesini sağlar.
+Bu anotasyonu genellikle bir String (CLOB- Character Large Object) veya byte[] (BLOB- Binary Large Object) alanına uygulanır.
+
+----!!! Bileşki veritabanı tabloları için EmbeddeEntity kullanılır.
+
+
+
+---***** DTO neden kullanılır????
+DTO, genellikle bir sistemdeki veri iletimi ve taşınmasını daha verimli hale getirmek için kullanılan bir tasarım desenidir.
+DTO'lar özellikle veri erişim katmanı(örneğin, bir veritabnı sorgusu) ile istemci arasında veri iletmek amacıyla kullanılır.
+Veri taşıma, veri formatını düzenlemek, bağımsızlık sağlamak için kullanılır.
+
+
+
+***-----ModeMapper nedir? Neden Kullanılır?
+
+ModelMapper, bir nesneyi başka bir nesneye dönüştürmek için kullanılan bir kütüphanedir.
+Yani, veritabanı entity'leri ile veri transferi objeleri (DTO'lar) arasında dönüşüm işlemlerini kolaylaştırır.
+
+Model Mapper,
+ 1-Kolay dönüşüm sağlar. Örnek: Bir product nesnesi, veritabanında depolanan özellikleri içerirken, bir ProductDto
+yalnızca API'ye göndereceğimiz verileri içerir. ModelMapper, bu iki nesne arasında doğru eşlmeeyi(mapping) otomatik olarak yapar.
+
+2-Özelleştirilmiş Dönüşüm sağlar. Örnek: Eğer Product sınıfında productName diye bir alan varsa ama
+ProductDto'da bu alanın adı name olarak değiştirimişse, ModelMapper bunu otomatik olarak eşler. Ancak, her
+iki nesnede de alan adlarının farklı olduğu durumlarda bile özelleştirilmiş eşleme yapabilirsiniz.
+
+3-Yazılımda tekrarlama azaltır. Örnek: Eğer bir uygulama içerisinde birçok Product nesnesini farklı DTO'lara dönüştürmek
+gerekiyorsa, her dönüşüm için ayrı kod yazmak yerine ModelMapper sayesinde bu işlemleri merkezi bir şekilde yönetebiliriz.
+
+
+
